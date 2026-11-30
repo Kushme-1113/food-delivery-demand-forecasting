@@ -1,0 +1,231 @@
+{
+  "dataset": {
+    "source": "Genpact / Analytics Vidhya Food Demand Forecasting Challenge",
+    "quality": {
+      "train_rows": 456548,
+      "unique_weeks": 145,
+      "week_min": 1,
+      "week_max": 145,
+      "unique_centers": 77,
+      "unique_meals": 51,
+      "unique_cities": 51,
+      "unique_regions": 8,
+      "missing_values_train": {
+        "id": 0,
+        "week": 0,
+        "center_id": 0,
+        "meal_id": 0,
+        "checkout_price": 0,
+        "base_price": 0,
+        "emailer_for_promotion": 0,
+        "homepage_featured": 0,
+        "num_orders": 0
+      },
+      "duplicate_ids": 0,
+      "duplicate_week_center_meal": 0,
+      "non_positive_orders": 0,
+      "checkout_gt_base_count": 116101,
+      "unmatched_meals": 0,
+      "unmatched_centers": 0,
+      "num_orders_min": 13,
+      "num_orders_median": 136.0,
+      "num_orders_mean": 261.8727603669275,
+      "num_orders_max": 24299
+    }
+  },
+  "splits": {
+    "train_rows": 358073,
+    "train_weeks": "1-115",
+    "val_rows": 49170,
+    "val_weeks": "116-130",
+    "test_rows": 49305,
+    "test_weeks": "131-145",
+    "num_features": 55
+  },
+  "best_model": "XGBoost",
+  "forecasting_scenario_disclosure": "Primary holdout evaluation (test_MAE/RMSE) uses 1-step-ahead rolling-origin forecasting with actual observed prior-week demand lags. Multi-step recursive 15-week forecasting (using predicted values after Week 130) is also reported separately.",
+  "recursive_15week_test_metrics": {
+    "MAE": 78.91,
+    "RMSE": 178.56,
+    "RMSLE": 0.5238,
+    "sMAPE_pct": 39.78,
+    "R2": 0.74
+  },
+  "model_comparison": [
+    {
+      "model": "XGBoost",
+      "val_MAE": 68.73,
+      "val_RMSE": 146.05,
+      "val_RMSLE": 0.4776,
+      "test_MAE": 67.64,
+      "test_RMSE": 163.26,
+      "test_RMSLE": 0.4796,
+      "test_sMAPE_pct": 35.78,
+      "test_R2": 0.7827
+    },
+    {
+      "model": "LightGBM",
+      "val_MAE": 68.91,
+      "val_RMSE": 147.15,
+      "val_RMSLE": 0.4773,
+      "test_MAE": 68.31,
+      "test_RMSE": 167.18,
+      "test_RMSLE": 0.4803,
+      "test_sMAPE_pct": 35.86,
+      "test_R2": 0.7721
+    },
+    {
+      "model": "Random Forest",
+      "val_MAE": 72.2,
+      "val_RMSE": 157.06,
+      "val_RMSLE": 0.4937,
+      "test_MAE": 68.08,
+      "test_RMSE": 160.66,
+      "test_RMSLE": 0.4893,
+      "test_sMAPE_pct": 36.34,
+      "test_R2": 0.7895
+    },
+    {
+      "model": "Naive Baseline (Lag-1)",
+      "val_MAE": 105.63,
+      "val_RMSE": 252.8,
+      "val_RMSLE": 0.7294,
+      "test_MAE": 96.98,
+      "test_RMSE": 262.93,
+      "test_RMSLE": 0.6954,
+      "test_sMAPE_pct": 47.09,
+      "test_R2": 0.4363
+    },
+    {
+      "model": "4-Week Moving Avg Baseline",
+      "val_MAE": 109.37,
+      "val_RMSE": 269.24,
+      "val_RMSLE": 0.6834,
+      "test_MAE": 98.63,
+      "test_RMSE": 259.25,
+      "test_RMSLE": 0.6448,
+      "test_sMAPE_pct": 44.58,
+      "test_R2": 0.452
+    },
+    {
+      "model": "Ridge Regression",
+      "val_MAE": 116.99,
+      "val_RMSE": 524.23,
+      "val_RMSLE": 0.5989,
+      "test_MAE": 113.88,
+      "test_RMSE": 651.24,
+      "test_RMSLE": 0.6008,
+      "test_sMAPE_pct": 45.18,
+      "test_R2": -2.4582
+    }
+  ],
+  "top_features": [
+    {
+      "feature": "rolling_mean_12",
+      "importance": 0.20779160255330367
+    },
+    {
+      "feature": "rolling_mean_8",
+      "importance": 0.12585065713879587
+    },
+    {
+      "feature": "orders_lag_1",
+      "importance": 0.11444428067488414
+    },
+    {
+      "feature": "any_promo",
+      "importance": 0.11031159280835881
+    },
+    {
+      "feature": "emailer_for_promotion",
+      "importance": 0.10784985403052157
+    },
+    {
+      "feature": "rolling_mean_4",
+      "importance": 0.10117425331407094
+    },
+    {
+      "feature": "promo_combo",
+      "importance": 0.0337709099330161
+    },
+    {
+      "feature": "meal_id_te",
+      "importance": 0.014598920309110105
+    },
+    {
+      "feature": "homepage_featured",
+      "importance": 0.011504769758336109
+    },
+    {
+      "feature": "category_te",
+      "importance": 0.010170772231228807
+    }
+  ],
+  "error_by_center_type": [
+    {
+      "center_type": "TYPE_B",
+      "count": 10342,
+      "mean_actual": 302.32,
+      "MAE": 77.9,
+      "RMSE": 183.49,
+      "mean_bias": -29.68
+    },
+    {
+      "center_type": "TYPE_A",
+      "count": 28307,
+      "mean_actual": 236.82,
+      "MAE": 66.2,
+      "RMSE": 165.21,
+      "mean_bias": -20.16
+    },
+    {
+      "center_type": "TYPE_C",
+      "count": 10656,
+      "mean_actual": 193.04,
+      "MAE": 61.5,
+      "RMSE": 134.71,
+      "mean_bias": -19.66
+    }
+  ],
+  "sql_promotion_lift": [
+    {
+      "emailer_for_promotion": 1,
+      "homepage_featured": 1,
+      "observations": 19231,
+      "total_orders": 15697228,
+      "avg_orders": 816.25,
+      "avg_checkout_price": 344.44
+    },
+    {
+      "emailer_for_promotion": 0,
+      "homepage_featured": 1,
+      "observations": 30624,
+      "total_orders": 13960753,
+      "avg_orders": 455.88,
+      "avg_checkout_price": 283.91
+    },
+    {
+      "emailer_for_promotion": 1,
+      "homepage_featured": 0,
+      "observations": 17819,
+      "total_orders": 7684936,
+      "avg_orders": 431.28,
+      "avg_checkout_price": 324.23
+    },
+    {
+      "emailer_for_promotion": 0,
+      "homepage_featured": 0,
+      "observations": 388874,
+      "total_orders": 82214568,
+      "avg_orders": 211.42,
+      "avg_checkout_price": 335.81
+    }
+  ],
+  "week145_resource_summary": {
+    "total_predicted_orders": 682718.94,
+    "total_base_rider_shifts": 22796,
+    "total_buffered_rider_shifts_15pct": 26215,
+    "assumption_orders_per_rider_shift": 30.0,
+    "assumption_safety_buffer_pct": 15.0
+  }
+}

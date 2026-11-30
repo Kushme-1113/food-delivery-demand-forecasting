@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+
+# Environment variables
+.env
+.env.local
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data & Databases (re-downloadable via scripts/download_data.py)
+data/raw/
+data/processed/
+*.db
+*.sqlite
+*.sqlite3
+
+# Saved Model Artifacts
+models/*.joblib
+models/*.pkl
+models/*.json
+
+# OS
+.DS_Store
+Thumbs.db
