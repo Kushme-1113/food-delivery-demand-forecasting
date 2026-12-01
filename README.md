@@ -1,5 +1,7 @@
 # Food Delivery Demand Forecasting & Operations Analytics
 
+**Live Demo:** https://food-delivery-demand-forecasting-3unfftxyx4nujebcdxgwgm.streamlit.app/ *(Public Synthetic Demo Mode — full 456,548-row offline benchmark results preserved in `evidence.json`)*
+
 An end-to-end time-series forecasting, SQL analytics, and rider capacity planning system built on 456,548 weekly meal-center demand records.
 
 ## 1. Business Problem
